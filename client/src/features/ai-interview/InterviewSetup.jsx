@@ -17,7 +17,7 @@ const panelStyle = {
   marginTop: 28,
   padding: 26,
   background: "var(--cm-ai-paper)",
-  border: "1px solid #263248",
+  border: "1px solid var(--cm-ai-line)",
   borderRadius: 20,
 };
 
@@ -28,7 +28,7 @@ const inputStyle = {
   borderRadius: 10,
   background: "var(--cm-ai-paper)",
   color: "var(--cm-ai-ink)",
-  border: "1px solid #334155",
+  border: "1px solid var(--cm-ai-line)",
 };
 
 const selectStyle = { ...inputStyle, cursor: "pointer" };
@@ -56,7 +56,7 @@ function ResumeAnalysis({ analysis }) {
       style={{
         marginTop: 18,
         padding: 20,
-        border: "1px solid #334155",
+        border: "1px solid var(--cm-ai-line)",
         borderRadius: 14,
         background: "var(--cm-ai-paper)",
       }}
@@ -211,7 +211,7 @@ export default function InterviewSetup({ onBack, onStart }) {
   return (
     <main className="cm-ai-page" style={{ minHeight: "100vh", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", padding: "40px 20px", fontFamily: "Inter, system-ui, sans-serif" }}>
       <div style={{ maxWidth: 850, margin: "auto" }}>
-        <button onClick={onBack} style={{ background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", border: "1px solid #334155", padding: "10px 15px", borderRadius: 10, cursor: "pointer" }}>
+        <button onClick={onBack} style={{ background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", border: "1px solid var(--cm-ai-line)", padding: "10px 15px", borderRadius: 10, cursor: "pointer" }}>
           <ArrowLeft size={16} style={{ verticalAlign: "middle", marginRight: 8 }} />
           Back
         </button>
@@ -294,7 +294,7 @@ export default function InterviewSetup({ onBack, onStart }) {
               <div style={{ marginTop: 14 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                   <span style={mutedStyle}><FileText size={15} style={{ verticalAlign: "middle", marginRight: 6 }} />{selectedResume.originalName}</span>
-                  <button type="button" onClick={handleAnalysis} disabled={analyzing || uploading} style={{ padding: "9px 13px", border: "1px solid #6366f1", borderRadius: 9, background: "var(--cm-ai-coral)", color: "white", cursor: "pointer" }}>
+                  <button type="button" onClick={handleAnalysis} disabled={analyzing || uploading} style={{ padding: "9px 13px", border: "1px solid var(--cm-ai-coral)", borderRadius: 9, background: "var(--cm-ai-coral)", color: "white", cursor: "pointer" }}>
                     {analyzing ? <><LoaderCircle className="ai-spin" size={14} /> Analyzing…</> : <><Sparkles size={14} /> Analyze resume</>}
                   </button>
                 </div>
@@ -311,7 +311,7 @@ export default function InterviewSetup({ onBack, onStart }) {
           </button>
         </form>
       </div>
-      <style>{`@keyframes ai-spin { to { transform: rotate(360deg); } } .ai-spin { animation: ai-spin 1s linear infinite; } select option { background: #111827; }`}</style>
+      <style>{`@keyframes ai-spin { to { transform: rotate(360deg); } } .ai-spin { animation: ai-spin 1s linear infinite; } select option { background: var(--cm-ai-paper); }`}</style>
     </main>
   );
 }

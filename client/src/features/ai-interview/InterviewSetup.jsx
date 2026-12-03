@@ -16,7 +16,7 @@ import {
 const panelStyle = {
   marginTop: 28,
   padding: 26,
-  background: "#111827",
+  background: "var(--cm-ai-paper)",
   border: "1px solid #263248",
   borderRadius: 20,
 };
@@ -26,14 +26,14 @@ const inputStyle = {
   marginTop: 8,
   padding: 13,
   borderRadius: 10,
-  background: "#080d1b",
-  color: "#f8fafc",
+  background: "var(--cm-ai-paper)",
+  color: "var(--cm-ai-ink)",
   border: "1px solid #334155",
 };
 
 const selectStyle = { ...inputStyle, cursor: "pointer" };
-const fieldStyle = { display: "block", marginBottom: 20, color: "#cbd5e1" };
-const mutedStyle = { color: "#94a3b8", lineHeight: 1.6 };
+const fieldStyle = { display: "block", marginBottom: 20, color: "var(--cm-ai-muted)" };
+const mutedStyle = { color: "var(--cm-ai-muted)", lineHeight: 1.6 };
 
 function ResumeAnalysis({ analysis }) {
   if (!analysis) return null;
@@ -58,16 +58,16 @@ function ResumeAnalysis({ analysis }) {
         padding: 20,
         border: "1px solid #334155",
         borderRadius: 14,
-        background: "#080d1b",
+        background: "var(--cm-ai-paper)",
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
         <div>
-          <strong style={{ color: "#c7d2fe" }}>Resume analysis</strong>
+          <strong style={{ color: "var(--cm-ai-sage)" }}>Resume analysis</strong>
           <p style={mutedStyle}>{analysis.summary}</p>
         </div>
         <div style={{ minWidth: 100, textAlign: "center" }}>
-          <strong style={{ display: "block", color: "#a5b4fc", fontSize: 28 }}>
+          <strong style={{ display: "block", color: "var(--cm-ai-sage)", fontSize: 28 }}>
             {analysis.atsScore}/100
           </strong>
           <span style={{ ...mutedStyle, fontSize: 12 }}>ATS score</span>
@@ -209,9 +209,9 @@ export default function InterviewSetup({ onBack, onStart }) {
   };
 
   return (
-    <main className="cm-ai-page" style={{ minHeight: "100vh", background: "#080d1b", color: "#f8fafc", padding: "40px 20px", fontFamily: "Inter, system-ui, sans-serif" }}>
+    <main className="cm-ai-page" style={{ minHeight: "100vh", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", padding: "40px 20px", fontFamily: "Inter, system-ui, sans-serif" }}>
       <div style={{ maxWidth: 850, margin: "auto" }}>
-        <button onClick={onBack} style={{ background: "#111827", color: "white", border: "1px solid #334155", padding: "10px 15px", borderRadius: 10, cursor: "pointer" }}>
+        <button onClick={onBack} style={{ background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", border: "1px solid #334155", padding: "10px 15px", borderRadius: 10, cursor: "pointer" }}>
           <ArrowLeft size={16} style={{ verticalAlign: "middle", marginRight: 8 }} />
           Back
         </button>
@@ -294,7 +294,7 @@ export default function InterviewSetup({ onBack, onStart }) {
               <div style={{ marginTop: 14 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                   <span style={mutedStyle}><FileText size={15} style={{ verticalAlign: "middle", marginRight: 6 }} />{selectedResume.originalName}</span>
-                  <button type="button" onClick={handleAnalysis} disabled={analyzing || uploading} style={{ padding: "9px 13px", border: "1px solid #6366f1", borderRadius: 9, background: "#312e81", color: "white", cursor: "pointer" }}>
+                  <button type="button" onClick={handleAnalysis} disabled={analyzing || uploading} style={{ padding: "9px 13px", border: "1px solid #6366f1", borderRadius: 9, background: "var(--cm-ai-coral)", color: "white", cursor: "pointer" }}>
                     {analyzing ? <><LoaderCircle className="ai-spin" size={14} /> Analyzing…</> : <><Sparkles size={14} /> Analyze resume</>}
                   </button>
                 </div>
@@ -303,10 +303,10 @@ export default function InterviewSetup({ onBack, onStart }) {
             )}
           </section>
 
-          {error && <p role="alert" style={{ color: "#fca5a5", marginTop: 18 }}>{error}</p>}
-          {notice && <p role="status" style={{ color: "#86efac", marginTop: 18 }}>{notice}</p>}
+          {error && <p role="alert" style={{ color: "#a63e34", marginTop: 18 }}>{error}</p>}
+          {notice && <p role="status" style={{ color: "#52724b", marginTop: 18 }}>{notice}</p>}
 
-          <button type="submit" disabled={starting || uploading || analyzing} style={{ width: "100%", marginTop: 26, padding: 16, background: "#6366f1", color: "white", border: 0, borderRadius: 12, fontWeight: 700, cursor: "pointer", opacity: starting || uploading || analyzing ? 0.65 : 1 }}>
+          <button type="submit" disabled={starting || uploading || analyzing} style={{ width: "100%", marginTop: 26, padding: 16, background: "var(--cm-ai-coral)", color: "white", border: 0, borderRadius: 12, fontWeight: 700, cursor: "pointer", opacity: starting || uploading || analyzing ? 0.65 : 1 }}>
             {starting ? <><LoaderCircle className="ai-spin" size={16} /> Generating questions…</> : <><Sparkles size={16} style={{ verticalAlign: "middle", marginRight: 8 }} /> Start interview</>}
           </button>
         </form>

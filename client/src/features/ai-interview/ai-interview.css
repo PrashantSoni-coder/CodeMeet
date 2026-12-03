@@ -50,9 +50,6 @@
 }
 .cm-ai-page [style*="#fca5a5"] { color: #a63e34 !important; }
 .cm-ai-page [style*="#86efac"] { color: #52724b !important; }
-.cm-ai-page [style*="conic-gradient"] {
-  background: conic-gradient(var(--cm-ai-coral) 0 0, var(--cm-ai-sage-soft) 0) !important;
-}
 .cm-ai-page textarea, .cm-ai-page input:not([type="file"]), .cm-ai-page select {
   color: var(--cm-ai-ink) !important;
   background: var(--cm-ai-paper) !important;

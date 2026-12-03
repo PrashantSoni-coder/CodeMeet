@@ -31,7 +31,7 @@ const pageStyle = {
 
 const cardStyle = {
   background: "var(--cm-ai-paper)",
-  border: "1px solid #263248",
+  border: "1px solid var(--cm-ai-line)",
   borderRadius: 18,
   padding: 24,
 };
@@ -183,7 +183,7 @@ function InterviewSession({ interview, onInterviewChange, onFinish, onBack, onCo
     <main className="cm-ai-page" style={pageStyle}>
       <div style={{ maxWidth: 1050, margin: "0 auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <button onClick={handleBack} style={{ border: "1px solid #334155", borderRadius: 10, padding: "10px 13px", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", cursor: "pointer" }}>
+          <button onClick={handleBack} style={{ border: "1px solid var(--cm-ai-line)", borderRadius: 10, padding: "10px 13px", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", cursor: "pointer" }}>
             <ArrowLeft size={15} style={{ verticalAlign: "middle", marginRight: 7 }} /> Interviews
           </button>
           <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--cm-ai-muted)" }}>
@@ -229,7 +229,7 @@ function InterviewSession({ interview, onInterviewChange, onFinish, onBack, onCo
             maxLength={10000}
             rows={8}
             placeholder="Structure your answer clearly. Add examples where relevant…"
-            style={{ width: "100%", resize: "vertical", padding: 15, borderRadius: 12, border: "1px solid #334155", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", font: "inherit", lineHeight: 1.6 }}
+            style={{ width: "100%", resize: "vertical", padding: 15, borderRadius: 12, border: "1px solid var(--cm-ai-line)", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", font: "inherit", lineHeight: 1.6 }}
           />
           <div style={{ display: "flex", justifyContent: "space-between", marginTop: 7, gap: 10, color: "#64748b", fontSize: 12 }}>
             <span>Answers are saved and evaluated when submitted.</span><span>{answer.length}/10,000</span>
@@ -250,7 +250,7 @@ function InterviewSession({ interview, onInterviewChange, onFinish, onBack, onCo
 
           {error && <p role="alert" style={{ color: "#a63e34", marginTop: 15 }}>{error}</p>}
           {question.evaluation?.evaluatedAt && (
-            <div style={{ marginTop: 24, padding: 20, border: "1px solid #3730a3", borderRadius: 14, background: "rgba(113,129,108,.10)" }}>
+            <div style={{ marginTop: 24, padding: 20, border: "1px solid var(--cm-ai-line)", borderRadius: 14, background: "rgba(113,129,108,.10)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <Sparkles size={18} color="var(--cm-ai-sage)" />
                 <h3 style={{ margin: 0 }}>AI feedback · {question.evaluation.score}/100</h3>
@@ -281,7 +281,7 @@ function InterviewSession({ interview, onInterviewChange, onFinish, onBack, onCo
 
 function navButtonStyle(disabled) {
   return {
-    border: "1px solid #334155",
+    border: "1px solid var(--cm-ai-line)",
     borderRadius: 10,
     padding: "11px 15px",
     background: "var(--cm-ai-paper)",
@@ -316,11 +316,11 @@ function InterviewReport({ interview, onBack }) {
   return (
     <main className="cm-ai-page" style={pageStyle}>
       <div style={{ maxWidth: 1050, margin: "0 auto" }}>
-        <button onClick={onBack} style={{ border: "1px solid #334155", borderRadius: 10, padding: "10px 13px", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", cursor: "pointer" }}>
+        <button onClick={onBack} style={{ border: "1px solid var(--cm-ai-line)", borderRadius: 10, padding: "10px 13px", background: "var(--cm-ai-paper)", color: "var(--cm-ai-ink)", cursor: "pointer" }}>
           <ArrowLeft size={15} style={{ verticalAlign: "middle", marginRight: 7 }} /> Interview history
         </button>
         <header style={{ ...cardStyle, marginTop: 24, display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
-          <div style={{ width: 140, height: 140, flex: "0 0 140px", borderRadius: "50%", display: "grid", placeItems: "center", background: `conic-gradient(#818cf8 ${score}%, #263248 ${score}% 100%)` }}>
+          <div style={{ width: 140, height: 140, flex: "0 0 140px", borderRadius: "50%", display: "grid", placeItems: "center", background: `conic-gradient(var(--cm-ai-sage) ${score}%, var(--cm-ai-line) ${score}% 100%)` }}>
             <div style={{ width: 112, height: 112, borderRadius: "50%", display: "grid", placeContent: "center", textAlign: "center", background: "var(--cm-ai-paper)" }}>
               <strong style={{ fontSize: 30 }}>{score}</strong><span style={{ color: "var(--cm-ai-muted)", fontSize: 12 }}>OUT OF 100</span>
             </div>
@@ -369,7 +369,7 @@ function InterviewReport({ interview, onBack }) {
         <section style={{ ...cardStyle, marginTop: 18 }}>
           <h2 style={{ marginTop: 0 }}>Question-by-question scores</h2>
           {interview.questions.map((item, index) => (
-            <article key={item.questionId} style={{ padding: "16px 0", borderTop: "1px solid #263248" }}>
+            <article key={item.questionId} style={{ padding: "16px 0", borderTop: "1px solid var(--cm-ai-line)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
                 <strong>Question {index + 1} · {item.category}</strong>
                 <strong style={{ color: "var(--cm-ai-sage)" }}>{item.evaluation?.score ?? "Skipped"}</strong>

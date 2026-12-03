@@ -22,58 +22,72 @@
 .cm-ai-page button { transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .cm-ai-page button:focus-visible, .cm-ai-page input:focus-visible, .cm-ai-page select:focus-visible, .cm-ai-page textarea:focus-visible { outline: 3px solid rgba(113,129,108,.45); outline-offset: 3px; }
 
-/* Compatibility skin for the existing setup, session and report JSX.
-   Inline layout values are preserved; only the old dark palette is replaced. */
-.cm-ai-page [style*="#111827"], .cm-ai-page [style*="#080d1b"] {
-  background-color: var(--cm-ai-paper) !important;
-  color: var(--cm-ai-ink) !important;
-}
-.cm-ai-page [style*="#263248"], .cm-ai-page [style*="#334155"] {
-  border-color: var(--cm-ai-line) !important;
-}
-.cm-ai-page [style*="#94a3b8"], .cm-ai-page [style*="#cbd5e1"],
-.cm-ai-page [style*="#e2e8f0"], .cm-ai-page [style*="#f8fafc"] {
-  color: var(--cm-ai-muted) !important;
-}
-.cm-ai-page [style*="#a5b4fc"], .cm-ai-page [style*="#c7d2fe"],
-.cm-ai-page [style*="#c4b5fd"] { color: var(--cm-ai-sage) !important; }
-.cm-ai-page [style*="#6366f1"], .cm-ai-page [style*="#312e81"],
-.cm-ai-page [style*="#818cf8"] {
-  background-color: var(--cm-ai-coral) !important;
-  border-color: var(--cm-ai-coral) !important;
-  color: white !important;
-}
-.cm-ai-page [style*="#7f1d1d"] {
-  background-color: rgba(255,107,91,.09) !important;
-  border-color: rgba(217,83,70,.35) !important;
-  color: #a63e34 !important;
-}
-.cm-ai-page [style*="#fca5a5"] { color: #a63e34 !important; }
-.cm-ai-page [style*="#86efac"] { color: #52724b !important; }
-.cm-ai-page textarea, .cm-ai-page input:not([type="file"]), .cm-ai-page select {
-  color: var(--cm-ai-ink) !important;
+/* Setup, live session and report use the same paper-and-ink system as the landing page.
+   Components retain their existing React behavior; these rules only define presentation. */
+.cm-ai-page:not(.cm-ai-landing) > div { width: min(1050px, 100%); margin-inline: auto !important; }
+.cm-ai-page:not(.cm-ai-landing) h1,
+.cm-ai-page:not(.cm-ai-landing) h2,
+.cm-ai-page:not(.cm-ai-landing) h3,
+.cm-ai-page:not(.cm-ai-landing) strong { color: var(--cm-ai-ink); }
+.cm-ai-page:not(.cm-ai-landing) p,
+.cm-ai-page:not(.cm-ai-landing) label,
+.cm-ai-page:not(.cm-ai-landing) span { line-height: 1.65; }
+.cm-ai-page:not(.cm-ai-landing) form,
+.cm-ai-page:not(.cm-ai-landing) section[style],
+.cm-ai-page:not(.cm-ai-landing) article[style],
+.cm-ai-page:not(.cm-ai-landing) header[style] {
   background: var(--cm-ai-paper) !important;
   border: 1px solid var(--cm-ai-line) !important;
-  border-radius: 10px !important;
+  border-radius: 18px !important;
+  box-shadow: 4px 4px 0 var(--cm-ai-ink), 0 12px 32px rgba(39,47,37,.05);
 }
-.cm-ai-page textarea::placeholder, .cm-ai-page input::placeholder { color: #92978d !important; }
-.cm-ai-page select option { color: var(--cm-ai-ink); background: var(--cm-ai-paper); }
-.cm-ai-page form, .cm-ai-page section[style], .cm-ai-page article[style], .cm-ai-page header[style] {
-  border-color: var(--cm-ai-line) !important;
-  box-shadow: 0 12px 32px rgba(39,47,37,.055);
+.cm-ai-page:not(.cm-ai-landing) textarea,
+.cm-ai-page:not(.cm-ai-landing) input:not([type="file"]),
+.cm-ai-page:not(.cm-ai-landing) select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px !important;
+  color: var(--cm-ai-ink) !important;
+  background: #fffefa !important;
+  border: 1px solid rgba(32,35,31,.22) !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
 }
-.cm-ai-page button[style] {
+.cm-ai-page:not(.cm-ai-landing) textarea { min-height: 190px; resize: vertical; }
+.cm-ai-page:not(.cm-ai-landing) textarea::placeholder,
+.cm-ai-page:not(.cm-ai-landing) input::placeholder { color: #858b80 !important; }
+.cm-ai-page:not(.cm-ai-landing) button[style] {
+  min-height: 42px;
+  padding: 10px 16px !important;
+  border: 1px solid var(--cm-ai-line) !important;
   border-radius: 999px !important;
+  color: var(--cm-ai-ink) !important;
+  background: var(--cm-ai-paper) !important;
+  font-weight: 700;
+  cursor: pointer;
 }
-.cm-ai-page button[style*="#6366f1"], .cm-ai-page button[style*="#312e81"] {
+.cm-ai-page:not(.cm-ai-landing) button[style*="--cm-ai-coral"] {
+  color: #fff !important;
+  background: var(--cm-ai-coral) !important;
+  border-color: var(--cm-ai-coral) !important;
   box-shadow: 3px 3px 0 var(--cm-ai-ink);
 }
-.cm-ai-page button[style*="#6366f1"]:hover, .cm-ai-page button[style*="#312e81"]:hover {
-  transform: translate(2px,2px);
-  box-shadow: 1px 1px 0 var(--cm-ai-ink);
+.cm-ai-page:not(.cm-ai-landing) button[disabled] { opacity: .48; cursor: not-allowed; transform: none; }
+.cm-ai-page:not(.cm-ai-landing) button:not([disabled]):hover { transform: translateY(-1px); }
+.cm-ai-page:not(.cm-ai-landing) [role="alert"] { color: #a63e34 !important; }
+.cm-ai-page:not(.cm-ai-landing) [role="status"] { color: var(--cm-ai-sage) !important; }
+.cm-ai-page:not(.cm-ai-landing) ul { padding-left: 22px; }
+.cm-ai-page:not(.cm-ai-landing) li { margin: 5px 0; }
+.cm-ai-page:not(.cm-ai-landing) details { color: var(--cm-ai-ink) !important; }
+.cm-ai-page:not(.cm-ai-landing) progress { accent-color: var(--cm-ai-sage); }
+.cm-ai-page:not(.cm-ai-landing) :focus-visible { outline: 3px solid rgba(113,129,108,.42); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .cm-ai-page:not(.cm-ai-landing) { padding: 22px 15px !important; }
+  .cm-ai-page:not(.cm-ai-landing) form,
+  .cm-ai-page:not(.cm-ai-landing) section[style],
+  .cm-ai-page:not(.cm-ai-landing) article[style],
+  .cm-ai-page:not(.cm-ai-landing) header[style] { padding: 18px !important; }
 }
-.cm-ai-page [role="alert"] { color: #a63e34 !important; }
-.cm-ai-page [role="status"] { color: var(--cm-ai-sage) !important; }
 
 /* AI interview landing */
 .cm-ai-landing { padding: 0 clamp(18px, 5vw, 64px); }

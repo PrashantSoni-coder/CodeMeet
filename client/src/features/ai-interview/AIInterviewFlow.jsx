@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import AIInterviewLanding from "./AIInterviewLanding";
+import "./ai-interview.css";
 import InterviewSetup from "./InterviewSetup";
 import {
   createInterview,
@@ -175,11 +176,11 @@ function InterviewSession({ interview, onInterviewChange, onFinish, onBack, onCo
   };
 
   if (!question) {
-    return <main style={pageStyle}><p role="alert">This interview has no questions.</p></main>;
+    return <main className="cm-ai-page" style={pageStyle}><p role="alert">This interview has no questions.</p></main>;
   }
 
   return (
-    <main style={pageStyle}>
+    <main className="cm-ai-page" style={pageStyle}>
       <div style={{ maxWidth: 1050, margin: "0 auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
           <button onClick={handleBack} style={{ border: "1px solid #334155", borderRadius: 10, padding: "10px 13px", background: "#111827", color: "white", cursor: "pointer" }}>
@@ -313,7 +314,7 @@ function InterviewReport({ interview, onBack }) {
   ];
 
   return (
-    <main style={pageStyle}>
+    <main className="cm-ai-page" style={pageStyle}>
       <div style={{ maxWidth: 1050, margin: "0 auto" }}>
         <button onClick={onBack} style={{ border: "1px solid #334155", borderRadius: 10, padding: "10px 13px", background: "#111827", color: "white", cursor: "pointer" }}>
           <ArrowLeft size={15} style={{ verticalAlign: "middle", marginRight: 7 }} /> Interview history

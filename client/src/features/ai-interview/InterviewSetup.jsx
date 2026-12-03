@@ -209,7 +209,7 @@ export default function InterviewSetup({ onBack, onStart }) {
   };
 
   return (
-    <main style={{ minHeight: "100vh", background: "#080d1b", color: "#f8fafc", padding: "40px 20px", fontFamily: "Inter, system-ui, sans-serif" }}>
+    <main className="cm-ai-page" style={{ minHeight: "100vh", background: "#080d1b", color: "#f8fafc", padding: "40px 20px", fontFamily: "Inter, system-ui, sans-serif" }}>
       <div style={{ maxWidth: 850, margin: "auto" }}>
         <button onClick={onBack} style={{ background: "#111827", color: "white", border: "1px solid #334155", padding: "10px 15px", borderRadius: 10, cursor: "pointer" }}>
           <ArrowLeft size={16} style={{ verticalAlign: "middle", marginRight: 8 }} />
